@@ -1,5 +1,5 @@
-// Серверный прокси для ИИ: ключ хранится на сервере (Vercel), посетителям ключ не нужен.
-// Переменные окружения Vercel: GEMINI_API_KEY (обязательно), GEMINI_MODEL (по желанию).
+// Серверный прокси для ИИ (Google Gemini). Ключ хранится только в переменных окружения Vercel:
+//   GEMINI_API_KEY (обязательно), GEMINI_MODEL (по желанию)
 const hits = new Map();
 function limited(ip) {
   const now = Date.now();
