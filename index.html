@@ -77,7 +77,7 @@ footer{background:#06122a;border-top:3px solid var(--acc);padding:60px 0 28px}
 <header><div class="l"><button class="bg" id="mb" aria-label="Menu"><i></i><i></i><i></i></button><a href="#home" class="logo">Kaz<b>GASA</b></a></div><div class="lg" id="lg"></div></header>
 <div class="ov" id="ov"></div><aside class="dr" id="dr" aria-hidden="true"><button class="x" id="cx" aria-label="Close">×</button><nav id="nv"></nav></aside>
 <main id="app"></main><footer id="ft"></footer>
-<script>window.KAZGASA_CONFIG={geminiProxy:"/api/gemini"};</script>
+<script>window.KAZGASA_CONFIG={geminiProxy:"https://gemeni-pro.daurenkza.workers.dev"};</script>
 <script>
 (function(){
 
@@ -357,30 +357,4 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 $("nv").onclick=e=>{if(e.target.closest("a"))menu(false)};
 $("lg").onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem("kg-lang",l)}catch(x){}render()};
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
-</script></body><div style="max-width:600px;margin:20px auto;font-family:sans-serif">
-  <textarea id="q" rows="3" style="width:100%" placeholder="Задайте вопрос..."></textarea>
-  <button id="btn">Спросить Gemini</button>
-  <div id="answer" style="margin-top:12px;white-space:pre-wrap"></div>
-</div>
-
-<script>
-  const WORKER_URL = "https://gemeni-pro.daurenkza.workers.dev/";
-
-  document.getElementById("btn").addEventListener("click", async () => {
-    const prompt = document.getElementById("q").value.trim();
-    const out = document.getElementById("answer");
-    if (!prompt) return;
-    out.textContent = "Думаю...";
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
-      });
-      const data = await res.json();
-      out.textContent = data.text;
-    } catch (e) {
-      out.textContent = "Ошибка: " + e.message;
-    }
-  });
-</script></html>
+</script></body></html>
