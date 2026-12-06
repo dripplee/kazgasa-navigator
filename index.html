@@ -357,4 +357,30 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 $("nv").onclick=e=>{if(e.target.closest("a"))menu(false)};
 $("lg").onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem("kg-lang",l)}catch(x){}render()};
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
-</script></body></html>
+</script></body><div style="max-width:600px;margin:20px auto;font-family:sans-serif">
+  <textarea id="q" rows="3" style="width:100%" placeholder="Задайте вопрос..."></textarea>
+  <button id="btn">Спросить Gemini</button>
+  <div id="answer" style="margin-top:12px;white-space:pre-wrap"></div>
+</div>
+
+<script>
+  const WORKER_URL = "https://gemeni-pro.daurenkza.workers.dev/";
+
+  document.getElementById("btn").addEventListener("click", async () => {
+    const prompt = document.getElementById("q").value.trim();
+    const out = document.getElementById("answer");
+    if (!prompt) return;
+    out.textContent = "Думаю...";
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      const data = await res.json();
+      out.textContent = data.text;
+    } catch (e) {
+      out.textContent = "Ошибка: " + e.message;
+    }
+  });
+</script></html>
